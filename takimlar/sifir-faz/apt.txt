@@ -1,0 +1,3 @@
+# Ek sistem paketi degerlendir.sh için gerekmez.
+# Canlı demo ve kayıt (arecord):
+alsa-utils

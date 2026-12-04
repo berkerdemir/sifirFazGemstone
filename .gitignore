@@ -1,0 +1,20 @@
+# Python / çıktılar
+__pycache__/
+*.pyc
+sonuc.json
+# Büyük veya yerel veriler
+takimlar/sifir-faz/veri/
+takimlar/sifir-faz/cikti/
+takimlar/sifir-faz/model/tidl/tempDir/
+# Mekanik: kontrol önbelleği ve arşivlenmiş eski tasarım
+takimlar/sifir-faz/mekanik/.kontrol/
+takimlar/sifir-faz/mekanik_eski_xy/
+# Gizli / yerel ayarlar (asla gönderilmez)
+.env
+*.env
+*.pem
+*.key
+id_rsa*
+.claude/
+.vscode/
+.idea/
