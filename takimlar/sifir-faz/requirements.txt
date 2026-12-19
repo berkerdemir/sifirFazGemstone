@@ -1,5 +1,3 @@
-# Kart çalışma zamanı. numpy ve onnxruntime referans ortamda hazır olduğundan yazılmadı.
-# degerlendir.sh / calistir.py ek paket gerektirmez.
-# Canlı demo (src/canli.py, src/kayit.py) için:
-pyserial
-# OpenCV (cv2): TI Edge AI SDK görüntüsünde hazır; değilse: opencv-python
+# Kart çalışma zamanı. numpy ve onnxruntime referans ortamda hazır gelir.
+# degerlendir.sh / calistir.py ek paket gerektirmez; canlı demo ve kayıt için:
+pyserial==3.5

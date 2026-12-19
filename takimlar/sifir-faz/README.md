@@ -9,7 +9,29 @@ sesi **sağlam / delaminasyon / darbe hasarı** olarak sınıflandırır. Sonuç
 > Sentetik veride çıkan F1 = 1.0 hiçbir şey kanıtlamaz. Gerçek kayıtlarla eğitip test setini yeniden kurun;
 > `SENTETIK.txt` dosyaları teslimde bulunmamalı. Bu dosya varken `sonuc.json` dosyasına bir `uyari` alanı eklenir.
 
-## Hızlı başlangıç (değerlendirme)
+## Problem ve kullanım senaryosu
+
+Kompozit parçalardaki (ör. İHA gövdesi, kanat) delaminasyon ve darbe hasarı gözle görülmez. Bakımda parçaya hafifçe vurup
+sesini dinlemek yaygın bir yöntemdir, ancak kişiye bağlıdır ve kayda geçmez. Bu proje yöntemi otomatikleştirir. Veri,
+bir piezo sensörden gelen birkaç yüz milisaniyelik titreşimdir. Bunu bulutta işlemek gereksizdir ve sahada internet
+olmayabilir. Çıkarım tamamen kartta yapıldığı için sistem çevrimdışı ve düşük gecikmeyle çalışır.
+
+## Kurulum ve çalıştırma
+
+Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) + t3-gem-o1-edgeai 11.0.
+
+```sh
+# Kurulum
+sudo apt install -y alsa-utils=1.2.6-1ubuntu1
+pip install -r requirements.txt
+
+# Değerlendirme (repo kök dizininden)
+sudo python3 olcum/calistir.py --takim sifir-faz
+# ya da bu klasörden
+./degerlendir.sh          # test-seti/ -> sonuc.json
+```
+
+Uygulama kurulumdan sonra internet gerektirmez.
 
 ```sh
 ./degerlendir.sh          # test-seti/ -> sonuc.json
@@ -73,7 +95,7 @@ vuruş algılanamayan kayıtları kaydetmez.
 | `test-seti/` | Test panelinin WAV kayıtları, `etiketler.csv`, `hasar_haritasi.csv` |
 | `mekanik/` | Tıklatma kafasının OpenSCAD modeli, STL'ler, önizlemeler, kabul kontrolleri |
 
-## Model ve eğitim
+## Model
 
 - **Girdi:** Vuruş anından itibaren 0,5 s ses → tepe değere göre normalizasyon → 64 mel × 32 çerçeve log-mel spektrogram
   (FFT 512, adım 250) → eğitim setinin ortalama/std'si ile standardizasyon.
@@ -121,7 +143,7 @@ her sınıfı eşit ağırlıkla ölçer, hasar recall'ı ise kaçan hasarı do�
 3 vuruşun çoğunluk oyuyla verilir; eşitlik durumunda hasar lehine karar verilir. Bütün metrikler eğitimde hiç
 kullanılmamış test panelinde hesaplanır.
 
-## Donanım bağlantısı
+## Donanım düzeneği
 
 Mekanik düzenek [`mekanik/`](mekanik/README.md) klasöründe: ≈ 11 g filamentle basılan tek parça bir tıklatma kafası.
 Kafada bir SG90 vurucu ve piezo kartı var. Kafa panelin üstüne konur ve kurşun kalemle çizilmiş hücre çizgilerine hizalanır.
@@ -146,7 +168,30 @@ Panel 200 × 200 mm, 6 × 6 hücre, hücre aralığı 30 mm. Eski XY kızak tasa
 - **Değişmemesi gerekenler:** Vurucu kol (yay kalınlığı), servo açıları, piezonun yeri, ağırlık somunu sayısı ve ses kartı kazancı veri toplandıktan sonra değişirse
   model yeniden eğitilmelidir.
 
-## Lisanslar
+## Sonuçlar
+
+Sonuçlar `sonuc.json` dosyasına yazılır (`metrik`, `deger`, `hasar_recall`, `gecikme_ms`, `fps`, `hizlandirici`).
+Repodaki `model/` ve `test-seti/` şu an sentetik veriyle doludur; bu nedenle buradaki değerler başarımı kanıtlamaz.
+Gerçek kayıtlarla eğitim tamamlandığında değerler buraya yazılacaktır.
+
+## Demo videosu
+
+Demo videosu bağlantısı hazır olduğunda buraya eklenecektir.
+
+## Bu yarışmadaki katkı
+
+Proje bu yarışma için geliştirilmiştir.
+
+## Kullanılan yapay zekâ araçları
+
+Geliştirmede Claude (Anthropic) kod yazımı, belge hazırlama ve mekanik tasarım betikleri için kullanıldı.
+
+## Takım ve lisans
+
+- **Takım:** Sıfır Faz
+- **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
+- **Üçüncü taraf kütüphaneler ve lisansları:**
+
 
 | Kütüphane | Lisans | Kullanım |
 |---|---|---|
