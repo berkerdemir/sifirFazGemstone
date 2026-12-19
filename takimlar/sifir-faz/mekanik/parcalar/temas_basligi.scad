@@ -5,7 +5,7 @@ include <../lib.scad>
 copies = dome_copies;
 module temas_basligi() {
     cylinder(d = dome_base_d, h = dome_base_h, $fn = fn_fine);
-    cylinder(d = dome_stem_d, h = dome_h - dome_tip_r, $fn = fn_fine);
+    cylinder(d = dome_stem_d, h = dome_h - dome_tip_r + eps, $fn = fn_fine);   // uçla birleşsin
     translate([0, 0, dome_h - dome_tip_r]) intersection() {
         sphere(r = dome_tip_r, $fn = fn_fine);
         translate([-dome_tip_r, -dome_tip_r, 0]) cube([2 * dome_tip_r, 2 * dome_tip_r, dome_tip_r]);

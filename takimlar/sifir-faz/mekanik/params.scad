@@ -14,7 +14,7 @@ bed            = [220, 220, 200];   // şartname baskı alanı
 
 // ---------------- Toleranslar ----------------
 tol_screw      = 0.3;
-tol_fit        = 0.4;      // servo gövdesi / kart cebi
+tol_fit        = 0.6;      // servo gövdesi / kart cebi (FDM delikleri dar çıkar)
 tol_ball       = -0.1;     // bilye yuvası (eksi = sıkı)
 
 // ---------------- Vidalar ----------------
@@ -65,7 +65,7 @@ plate_z0       = ped_t;    // plaka altı = ayak pedinin kalınlığı
 plate_t        = 3.5;
 board_pocket   = 1;        // kart cebi derinliği
 disk_pocket    = sensor_disk_t + 0.4;
-dome_hole_d    = 6.4;
+dome_hole_d    = 8;        // başlık tabanı Ø6 deliğe sürtmesin
 wall_frame     = 2;        // kart cebi etrafı
 pad_front_extra= 3;        // ön hizalama çentiği için pay
 arm_strip_w    = 16;       // sol/sağ şerit eni
@@ -93,7 +93,7 @@ infill_factor  = 0.55;     // dolu hacme göre yaklaşık baskı kütlesi oranı
 
 // ---------------- Vurucu kol ----------------
 ball_d         = 10;
-arm_len        = 30;       // mil -> bilye merkezi
+arm_len        = 34;       // mil -> bilye merkezi (rijit kol dış horn deliğini ≥ 3 mm geçmeli)
 arm_strike_ang = 30;       // vuruş: yataydan aşağı
 arm_rest_ang   = 30;       // dinlenme: yataydan yukarı
 arm_th         = 8;

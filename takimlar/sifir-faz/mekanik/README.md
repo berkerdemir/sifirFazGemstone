@@ -1,6 +1,6 @@
 # Sıfır Faz: Basit tıklatma kafası
 
-Ray, mil, rulman, motor ve şablon yok. **Tek parça bir kafa** (≈ 9 g), **bir vurucu kol** (≈ 1,5 g) ve **küçük bir temas
+Ray, mil, rulman, motor ve şablon yok. **Tek parça bir kafa** (≈ 10 g), **bir vurucu kol** (≈ 1,6 g) ve **küçük bir temas
 başlığı** var. Kafayı elle hücreden hücreye taşırsınız. Paneldeki kurşun kalem çizgileri her seferinde aynı yere
 koymanızı sağlar.
 
@@ -11,11 +11,11 @@ koymanızı sağlar.
 - **Panel:** 200 × 200 mm. Masada 4 lastik pede konur. Panelin üstüne hücre merkezlerinden geçen çizgiler kurşun kalemle
   çizilir: x ve y = ±15, ±45, ±75 mm, yani 6 × 6 hücre, hücre aralığı 30 mm. Gönye ve cetvel yeterli.
 - **Kafa üç noktaya basar:** arkadaki iki yapışkanlı lastik ayak ve önde piezo diskin temas başlığı. Temas başlığını panele
-  kafanın kendi ağırlığı bastırır (≈ 17 g). Yay ve kaldırma servosu gerekmez, çünkü kafa panelin üstünde kaydırılmaz,
+  kafanın kendi ağırlığı bastırır (≈ 18 g). Yay ve kaldırma servosu gerekmez, çünkü kafa panelin üstünde kaydırılmaz,
   kaldırılıp konur.
 - **Hizalama:** Plakanın ön kenarında (x = 0) ve sol kenarında (y = 0) birer V çentiği var. İki çentiği hücrenin iki kalem
   çizgisine oturtun. Bilye tam o hücrenin merkezine vurur, sensör 20 mm ileride panele değer.
-- **Vuruş:** SG90 kolu dinlenme açısından (yataydan 30° yukarı) 24,6° aşağıya kadar döndürür. Rijit kol bilyeyi panele
+- **Vuruş:** SG90 kolu dinlenme açısından (yataydan 30° yukarı) 25,2° aşağıya kadar döndürür. Rijit kol bilyeyi panele
   2,5 mm kala durdurur. Kolun ucundaki ince yaprak yay esneyip bilyeyi panele vurdurur ve geri sektirir. Bu sayede servo
   panele hiç bastırmaz.
 - **Denge:** Servo kafanın sağında olduğu için sol taraftaki pime 2 adet M8 somun takılır. Bu ağırlık kafayı dengeler ve
@@ -26,12 +26,12 @@ koymanızı sağlar.
 
 | STL | Adet | Filament | Not |
 |---|---|---|---|
-| `kafa.stl` | 1 | ≈ 9 g | Plaka tablada. Duvar ve pim dik basılır. |
-| `vurucu_kol_t16.stl` | 1 | ≈ 1,5 g | Vuruş zayıfsa `t12`, kol fazla esniyorsa `t20` dosyasını deneyin. |
+| `kafa.stl` | 1 | ≈ 10 g | Plaka tablada. Duvar ve pim dik basılır. |
+| `vurucu_kol_t16.stl` | 1 | ≈ 1,6 g | Vuruş zayıfsa `t12`, kol fazla esniyorsa `t20` dosyasını deneyin. |
 | `temas_basligi_x6.stl` | 1 plaka | < 0,5 g | 1 kullanılır, 5 yedek. |
 
-Toplam **≈ 11 g**. Malzeme: PETG en iyisi (kolun yaprak yayı esnek kalır), PLA da olur. Ayarlar: 0,2 mm katman,
-3 duvar, %25 doluluk, **destek kapalı**. Tek köprü, servo penceresinin üstündeki 12,6 mm'lik kısımdır.
+Toplam **≈ 12 g**. Malzeme: PETG en iyisi (kolun yaprak yayı esnek kalır), PLA da olur. Ayarlar: 0,2 mm katman,
+3 duvar, %25 doluluk, **destek kapalı**. Tek köprü, servo penceresinin üstündeki 12,8 mm'lik kısımdır.
 
 ## Satın alınanlar
 
@@ -65,8 +65,8 @@ dosyasına yazar. Gerekenler: OpenSCAD 2021.01 ya da üstü, `pip install numpy 
 
 - Vuruş anında ve dinlenmede hiçbir parça başka bir parçayla ya da panelle çakışmıyor.
 - Bilye tam hücre merkezine vuruyor. En kenar hücrede de iki ayak ve temas başlığı panelin içinde kalıyor.
-- Dinlenmede bilye panelden 30 mm yukarıda. Plakanın altı panelden 3 mm yukarıda.
-- Yük dağılımı (2 somunla): sol ayak ≈ 9,5 g, sağ ayak ≈ 12 g, temas başlığı ≈ 17,5 g. Üç yük de pozitif, yani kafa
+- Dinlenmede bilye panelden 34 mm yukarıda. Plakanın altı panelden 3 mm yukarıda.
+- Yük dağılımı (2 somunla): sol ayak ≈ 8 g, sağ ayak ≈ 13,5 g, temas başlığı ≈ 18 g. Üç yük de pozitif, yani kafa
   devrilmez. Bu değerler baskı kütlesi tahminine dayanır; kafayı basınca mutfak tartısıyla doğrulayın.
 - Bütün ölçüler `params.scad` içinde. `[ÖLÇ]` işaretli değerler (sensör kartı, disk, SG90, ped kalınlığı) parçalar gelince
   ölçülüp girilmeli.
@@ -75,7 +75,7 @@ dosyasına yazar. Gerekenler: OpenSCAD 2021.01 ya da üstü, `pip install numpy 
 
 - **Tekrarlanabilirlik:** Kafayı kalem çizgisine gözle hizalıyorsunuz, yani yaklaşık ±1 mm. Hücreler 30 mm olduğu için bu
   yeterli. Ama raylı düzenek kadar kesin değil.
-- **Temas kuvveti düşük:** Temas başlığına yalnızca ≈ 0,17 N düşüyor. `sinyal_kontrol.py` zayıf sinyal gösterirse somun
+- **Temas kuvveti düşük:** Temas başlığına yalnızca ≈ 0,18 N düşüyor. `sinyal_kontrol.py` zayıf sinyal gösterirse somun
   ekleyin.
 - **Ayaklar panele değiyor:** Ayaklar vuruş noktasının 19 mm arkasında ve kafayla birlikte hareket ediyor. Bu yüzden
   ayakların etkisi her hücrede aynı. Lastik ayaklar servonun titreşimini de keser.

@@ -14,9 +14,9 @@
 Servo servo;
 const int SERVO_PIN = 9;
 // mekanik/ kafası: kolu servo 90°'deyken yataydan 30° YUKARI bakacak şekilde horn'a takın.
-// Vuruş komutu yataydan 24,6° aşağı = 54,6° dönüş: rijit kol bilyeyi panele 2,5 mm kala durdurur, yaprak yay vurdurur.
+// Vuruş komutu yataydan 25,2° aşağı = 55,2° dönüş: rijit kol bilyeyi panele 2,5 mm kala durdurur, yaprak yay vurdurur.
 // Servo ters yönde dönüyorsa ACI_VUR = 35 yapın.
-const int ACI_HAZIR = 90;   // dinlenme (bilye panelden 30 mm yukarıda)
+const int ACI_HAZIR = 90;   // dinlenme (bilye panelden 34 mm yukarıda)
 const int ACI_VUR = 145;    // vuruş komutu
 #endif
 

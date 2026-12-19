@@ -15,13 +15,13 @@
 
 | STL | Adet | X × Y × Z (mm) | Dolu hacim (cm³) | Tahmini filament (g) |
 |---|---|---|---|---|
-| `kafa.stl` | 1 | 68 × 61 × 41 | 13.6 | 9.3 |
-| `vurucu_kol_t12.stl` | 1 | 44 × 16 × 8 | 2.1 | 1.5 |
-| `vurucu_kol_t16.stl` | 1 | 44 × 16 × 8 | 2.2 | 1.5 |
-| `vurucu_kol_t20.stl` | 1 | 44 × 16 × 8 | 2.2 | 1.5 |
+| `kafa.stl` | 1 | 72 × 61 × 43 | 14.5 | 9.9 |
+| `vurucu_kol_t12.stl` | 1 | 48 × 16 × 8 | 2.3 | 1.6 |
+| `vurucu_kol_t16.stl` | 1 | 48 × 16 × 8 | 2.4 | 1.6 |
+| `vurucu_kol_t20.stl` | 1 | 48 × 16 × 8 | 2.4 | 1.6 |
 | `temas_basligi_x6.stl` | 1 | 66 × 6 × 5 | 0.4 | 0.3 |
 
-Kafa + bir kol + başlıklar: **≈ 11 g PLA** (3 duvar, %25 dolulukla kabaca; dolu hacmin %55'i). Üç kol sürümünü birden basarsanız birkaç gram eklenir.
+Kafa + bir kol + başlıklar: **≈ 12 g PLA** (3 duvar, %25 dolulukla kabaca; dolu hacmin %55'i). Üç kol sürümünü birden basarsanız birkaç gram eklenir.
 
 ## 2. Çakışma (kafa parçaları, servo, kart, bilye, panel)
 
@@ -34,11 +34,11 @@ Bilerek bırakılan: bilye sıkı geçme.
 
 ## 4. Yükseklikler
 
-✅ Dinlenmede bilye panelden 30.0 mm yukarıda. Plakanın altı panelden 3.0 mm yukarıda (yalnızca ayaklar, temas ucu ve bilye panele değer).
+✅ Dinlenmede bilye panelden 34.0 mm yukarıda. Plakanın altı panelden 3.0 mm yukarıda (yalnızca ayaklar, temas ucu ve bilye panele değer).
 
 ## 5. Denge ve temas ucundaki yük
 
-✅ Toplam ≈ 39 g (2 M8 somun dahil), ağırlık merkezi (x, y) = (+1.2, -1.4) mm. Yük dağılımı: sol ayak 9.5 g, sağ ayak 11.9 g, **temas ucu 17.5 g** (≈ 0.17 N). Üç yük de pozitif: kafa devrilmez. Somun sayısı `nut_count` ile değişir; uçtaki yük ağırlık merkezine göre değişir.
+✅ Toplam ≈ 40 g (2 M8 somun dahil), ağırlık merkezi (x, y) = (+2.7, -1.4) mm. Yük dağılımı: sol ayak 8.0 g, sağ ayak 13.7 g, **temas ucu 17.9 g** (≈ 0.18 N). Üç yük de pozitif: kafa devrilmez. Somun sayısı `nut_count` ile değişir; uçtaki yük ağırlık merkezine göre değişir.
 
 ## 6. Bütün sabit sayılar params.scad'da
 
@@ -76,5 +76,5 @@ Bilerek bırakılan: bilye sıkı geçme.
 ## Hesaplanan değerler
 
 ```
-vurus_durma_acisi_deg=24.6243 servo_mili=[25.9808, 20] temas_ucu_boyu=4.9 ayaklar=[[-19, -19], [19, -19]] pim=[[-25.2, 0]]
+vurus_durma_acisi_deg=25.2438 servo_mili=[29.4449, 22] temas_ucu_boyu=4.9 ayaklar=[[-19, -19], [19, -19]] pim=[[-25.3, 0]]
 ```
